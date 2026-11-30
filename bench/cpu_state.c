@@ -1,8 +1,9 @@
 /* How fast is a byte-by-byte compare on this VM right now? (4차 측정의 상태 확인)
  * Same loop as memcmp() in lib/string.c of Linux 5.4, in user space. On 2026-11-25 the VM
  * turned out to have been about three times slower during rounds 1 to 3. This program was
- * written after that: it prints about 62 ns for 120 equal bytes at today's speed.
- * Prints the best of 20 runs: "len 120: 62.34 ns/call, 0.519 ns/byte". */
+ * written after that: it prints about 57 ns for 120 equal bytes at today's speed
+ * (56.8 to 58.0 ns in all 96 checks of round 4).
+ * Prints the best of 20 runs: "len 120: 57.32 ns/call, 0.478 ns/byte". */
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
