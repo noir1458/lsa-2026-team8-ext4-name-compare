@@ -1,0 +1,287 @@
+### sha256
+ca5a3a996068dbf531120ada918b735b1d26d2032f1f6db2a7fd1b2133f48747
+134217728 2026-11-22 22:03
+
+### dumpe2fs -h
+Filesystem volume name:   <none>
+Last mounted on:          ~/lsa-ext4-name-compare/fixtures/leaf-mount
+Filesystem UUID:          6dfa624d-3e69-4653-8c60-18d3ea4aed63
+Filesystem magic number:  0xEF53
+Filesystem revision #:    1 (dynamic)
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype extent 64bit flex_bg sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Filesystem flags:         signed_directory_hash 
+Default mount options:    user_xattr acl
+Filesystem state:         clean
+Errors behavior:          Continue
+Filesystem OS type:       Linux
+Inode count:              66000
+Block count:              32768
+Reserved block count:     1566
+Free blocks:              22978
+Free inodes:              15983
+First block:              0
+Block size:               4096
+Fragment size:            4096
+Group descriptor size:    64
+Reserved GDT blocks:      33
+Blocks per group:         15664
+Fragments per group:      15664
+Inodes per group:         22000
+Inode blocks per group:   1375
+Flex block group size:    16
+Filesystem created:       Sun Nov 22 22:03:09 2026
+Last mount time:          Sun Nov 22 22:03:09 2026
+Last write time:          Sun Nov 22 22:03:18 2026
+Mount count:              1
+Maximum mount count:      -1
+Last checked:             Sun Nov 22 22:03:09 2026
+Check interval:           0 (<none>)
+Lifetime writes:          39 MB
+Reserved blocks uid:      0 (user root)
+Reserved blocks gid:      0 (group root)
+First inode:              11
+Inode size:	          256
+Required extra isize:     32
+Desired extra isize:      32
+Journal inode:            8
+Default directory hash:   half_md4
+Directory Hash Seed:      11111111-2222-3333-4444-555555555555
+Journal backup:           inode blocks
+Checksum type:            crc32c
+Checksum:                 0x7140b110
+Journal features:         journal_64bit journal_checksum_v3
+Journal size:             16M
+Journal length:           4096
+Journal sequence:         0x00000009
+Journal start:            0
+Journal checksum type:    crc32c
+Journal checksum:         0x808317ed
+
+
+### dumpe2fs groups
+Group 0: (Blocks 0-15663) csum 0xa068 [ITABLE_ZEROED]
+  Primary superblock at 0, Group descriptors at 1-1
+  Reserved GDT blocks at 2-34
+  Block bitmap at 35 (+35), csum 0x6bda840e
+  Inode bitmap at 38 (+38), csum 0x99a4cc16
+  Inode table at 41-1415 (+41)
+  10023 free blocks, 0 free inodes, 3 directories
+  Free blocks: 5337-15359
+  Free inodes: 
+Group 1: (Blocks 15664-31327) csum 0xed8c [ITABLE_ZEROED]
+  Backup superblock at 15664, Group descriptors at 15665-15665
+  Reserved GDT blocks at 15666-15698
+  Block bitmap at 36 (bg #0 + 36), csum 0x8ab749d9
+  Inode bitmap at 39 (bg #0 + 39), csum 0x99a4cc16
+  Inode table at 1416-2790 (bg #0 + 1416)
+  11515 free blocks, 0 free inodes, 4 directories
+  Free blocks: 19813-31327
+  Free inodes: 
+Group 2: (Blocks 31328-32767) csum 0xe65a [ITABLE_ZEROED]
+  Block bitmap at 37 (bg #0 + 37), csum 0x06f053d8
+  Inode bitmap at 40 (bg #0 + 40), csum 0xf040719f
+  Inode table at 2791-4165 (bg #0 + 2791)
+  1440 free blocks, 15983 free inodes, 1 directories, 15983 unused inodes
+  Free blocks: 31328-32767
+  Free inodes: 50018-66000
+
+### stat <2>
+Inode: 2   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 0    Version: 0x00000000:00000001
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 4   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b02e80d:997f1730 -- Sun Nov 22 22:03:09 2026
+ atime: 0x6b02e80d:00000000 -- Sun Nov 22 22:03:09 2026
+ mtime: 0x6b02e80d:997f1730 -- Sun Nov 22 22:03:09 2026
+crtime: 0x6b02e80d:00000000 -- Sun Nov 22 22:03:09 2026
+Size of extra inode fields: 32
+Inode checksum: 0x8ec39544
+EXTENTS:
+(0):4166
+
+### imap <2>
+Inode 2 is part of block group 0
+	located at block 41, offset 0x0100
+
+### ls -l /
+      2   40755 (2)      0      0    4096 22-Nov-2026 22:03 .
+      2   40755 (2)      0      0    4096 22-Nov-2026 22:03 ..
+     11   40700 (2)      0      0   16384 22-Nov-2026 22:03 lost+found
+     12   40755 (2)      0      0    4096 22-Nov-2026 22:03 leaf
+
+
+### stat /leaf
+Inode: 12   Type: directory    Mode:  0755   Flags: 0x80000
+Generation: 991569750    Version: 0x00000000:00000006
+User:     0   Group:     0   Project:     0   Size: 4096
+File ACL: 0
+Links: 7   Blockcount: 8
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b02e815:b9ea8b04 -- Sun Nov 22 22:03:17 2026
+ atime: 0x6b02e80d:997f1730 -- Sun Nov 22 22:03:09 2026
+ mtime: 0x6b02e815:b9ea8b04 -- Sun Nov 22 22:03:17 2026
+crtime: 0x6b02e80d:997f1730 -- Sun Nov 22 22:03:09 2026
+Size of extra inode fields: 32
+Inode checksum: 0x165a26ca
+EXTENTS:
+(0):4172
+
+### imap /leaf
+Inode 12 is part of block group 0
+	located at block 41, offset 0x0b00
+
+### ls -l /leaf
+     12   40755 (2)      0      0    4096 22-Nov-2026 22:03 .
+      2   40755 (2)      0      0    4096 22-Nov-2026 22:03 ..
+  22001   40755 (2)      0      0   348160 22-Nov-2026 22:03 short13
+  22002   40755 (2)      0      0   1949696 22-Nov-2026 22:03 long128
+  22003   40755 (2)      0      0   1945600 22-Nov-2026 22:03 random128
+  30016   40755 (2)      0      0   1511424 22-Nov-2026 22:03 varied
+  44001   40755 (2)      0      0   331776 22-Nov-2026 22:03 sametail
+
+
+### stat /leaf/short13
+Inode: 22001   Type: directory    Mode:  0755   Flags: 0x81000
+Generation: 819540476    Version: 0x00000000:00002711
+User:     0   Group:     0   Project:     0   Size: 348160
+File ACL: 0
+Links: 2   Blockcount: 680
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b02e80e:50102608 -- Sun Nov 22 22:03:10 2026
+ atime: 0x6b02e80d:ab9dbffc -- Sun Nov 22 22:03:09 2026
+ mtime: 0x6b02e80e:50102608 -- Sun Nov 22 22:03:10 2026
+crtime: 0x6b02e80d:ab9dbffc -- Sun Nov 22 22:03:09 2026
+Size of extra inode fields: 32
+Inode checksum: 0xf785e11a
+EXTENTS:
+(0-50):4173-4223, (51-66):15648-15663, (67-84):19795-19812
+
+### imap /leaf/short13
+Inode 22001 is part of block group 1
+	located at block 1416, offset 0x0000
+
+### bmap /leaf/short13 0
+4173
+
+### bmap /leaf/short13 3
+4176
+
+### stat /leaf/short13/file_00000001
+Inode: 5140   Type: regular    Mode:  0644   Flags: 0x80000
+Generation: 3885660614    Version: 0x00000000:00000001
+User:     0   Group:     0   Project:     0   Size: 0
+File ACL: 0
+Links: 1   Blockcount: 0
+Fragment:  Address: 0    Number: 0    Size: 0
+ ctime: 0x6b02e80e:111ee924 -- Sun Nov 22 22:03:10 2026
+ atime: 0x6b02e80e:111ee924 -- Sun Nov 22 22:03:10 2026
+ mtime: 0x6b02e80e:111ee924 -- Sun Nov 22 22:03:10 2026
+crtime: 0x6b02e80e:111ee924 -- Sun Nov 22 22:03:10 2026
+Size of extra inode fields: 32
+Inode checksum: 0x716257a3
+EXTENTS:
+
+### imap /leaf/short13/file_00000001
+Inode 5140 is part of block group 0
+	located at block 362, offset 0x0300
+
+### dx_hash -h half_md4 -s 11111111-2222-3333-4444-555555555555 file_00000001
+Hash of file_00000001 is 0xba6627b2 (minor 0x75386310)
+
+### htree_dump /leaf/short13 (root node)
+Root node dump:
+	 Reserved zero: 0
+	 Hash Version: 1
+	 Info length: 8
+	 Indirect levels: 0
+	 Flags: 0
+Number of entries (count): 84
+Number of entries (limit): 507
+Checksum: 0x9dba635e
+Entry #0: Hash 0x00000000, block 1
+Entry #1: Hash 0x05367816, block 40
+Entry #2: Hash 0x09a9f3b2, block 19
+Entry #3: Hash 0x0dbc821e, block 46
+Entry #4: Hash 0x10091e40, block 71
+Entry #5: Hash 0x124fc084, block 14
+Entry #6: Hash 0x1634dab0, block 48
+Entry #7: Hash 0x19b2afca, block 23
+Entry #8: Hash 0x1d12d7be, block 51
+Entry #9: Hash 0x2087ee64, block 8
+Entry #10: Hash 0x246be804, block 55
+Entry #11: Hash 0x28226f68, block 30
+Entry #12: Hash 0x2b8f7fb6, block 62
+Entry #13: Hash 0x2e8cef24, block 13
+Entry #14: Hash 0x3254b606, block 47
+Entry #15: Hash 0x3637ac2c, block 24
+Entry #16: Hash 0x3a58eb28, block 52
+Entry #17: Hash 0x3e282e98, block 4
+Entry #18: Hash 0x426167b2, block 37
+Entry #19: Hash 0x44b1eaa4, block 73
+Entry #20: Hash 0x4718642e, block 27
+Entry #21: Hash 0x4af359e0, block 56
+Entry #22: Hash 0x4f1e06ac, block 15
+Entry #23: Hash 0x51cff498, block 64
+Entry #24: Hash 0x54a69364, block 32
+Entry #25: Hash 0x581c38c6, block 58
+Entry #26: Hash 0x5b90cade, block 6
+Entry #27: Hash 0x5fa41cc8, block 53
+Entry #28: Hash 0x6396d824, block 25
+Entry #29: Hash 0x652bd6de, block 83
+Entry #30: Hash 0x673b01e6, block 45
+Entry #31: Hash 0x6963dc72, block 81
+Entry #32: Hash 0x6b69f430, block 10
+Entry #33: Hash 0x6faa587a, block 44
+Entry #34: Hash 0x737d857a, block 21
+Entry #35: Hash 0x7598b208, block 76
+Entry #36: Hash 0x77ccee7a, block 41
+Entry #37: Hash 0x79aa7a72, block 84
+Entry #38: Hash 0x7bf94636, block 2
+Entry #39: Hash 0x7fd52c0c, block 50
+Entry #40: Hash 0x83213d82, block 26
+Entry #41: Hash 0x86999924, block 57
+Entry #42: Hash 0x8b00295e, block 12
+Entry #43: Hash 0x8d892f6a, block 79
+Entry #44: Hash 0x8fdd16fe, block 35
+Entry #45: Hash 0x91974b4c, block 75
+Entry #46: Hash 0x941061aa, block 22
+Entry #47: Hash 0x968757d0, block 77
+Entry #48: Hash 0x99004c50, block 49
+Entry #49: Hash 0x9cb66838, block 7
+Entry #50: Hash 0xa06fbf4c, block 59
+Entry #51: Hash 0xa43874e0, block 31
+Entry #52: Hash 0xa6e5ee06, block 61
+Entry #53: Hash 0xaa1e0894, block 16
+Entry #54: Hash 0xad0f6f4a, block 60
+Entry #55: Hash 0xb0a487b8, block 29
+Entry #56: Hash 0xb4019774, block 63
+Entry #57: Hash 0xb77d191c, block 3
+Entry #58: Hash 0xbb37206e, block 36
+Entry #59: Hash 0xbdd01d16, block 65
+Entry #60: Hash 0xc0ffcd12, block 18
+Entry #61: Hash 0xc33cb0e0, block 70
+Entry #62: Hash 0xc5aecaf2, block 38
+Entry #63: Hash 0xc7d59e48, block 72
+Entry #64: Hash 0xca75f6ca, block 9
+Entry #65: Hash 0xcc831aac, block 69
+Entry #66: Hash 0xcf3e857a, block 34
+Entry #67: Hash 0xd1892148, block 82
+Entry #68: Hash 0xd3ff977a, block 17
+Entry #69: Hash 0xd67fabda, block 68
+Entry #70: Hash 0xd8e20c12, block 33
+Entry #71: Hash 0xdafb7bc2, block 80
+Entry #72: Hash 0xddbc8c28, block 5
+Entry #73: Hash 0xe03e570e, block 66
+Entry #74: Hash 0xe338378a, block 39
+Entry #75: Hash 0xe788808e, block 20
+Entry #76: Hash 0xe9e29af2, block 74
+Entry #77: Hash 0xec5fd9d0, block 43
+Entry #78: Hash 0xeef7d6de, block 78
+Entry #79: Hash 0xf126ac86, block 11
+Entry #80: Hash 0xf4318cc6, block 54
+Entry #81: Hash 0xf752c18a, block 28
+Entry #82: Hash 0xfb0aa394, block 42
+Entry #83: Hash 0xfda836ee, block 67
+

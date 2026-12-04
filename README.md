@@ -382,6 +382,39 @@ Linux 5.15에 들어간 커밋 [291d47ccad19](https://github.com/torvalds/linux/
 - 이름 쌍을 센 것이다. 시간은 3차와 4차 측정에서 실제 커널 소스 트리와 사진 이름 폴더로 쟀다. 사진이나 로그처럼 사람이 번호를 붙인 사용자 폴더는 이 VM에 없어서 조사하지 않았다. 디렉터리 경로의 과제용 커널 이름과 저널의 machine-id는 가렸다.
 
 
+## 테스트 이미지에서 이름 하나를 찾아가는 길
+
+패치가 바꾸는 비교가 디스크의 어느 단계에서 일어나는지 보려고, 2~4차 측정에 쓴 이미지(`fixtures/round2.img`)에서 `/leaf/short13/file_00000001`을 찾아가는 길을 superblock부터 바이트로 따라갔다. 2026-12-02에 VM의 이미지에서 superblock과 블록 8개를 `dd`로 읽어 왔고(이미지는 읽기만 했다), [scripts/trace_path.py](scripts/trace_path.py)가 그 바이트만으로 필드를 해석해 다음 블록을 정한다. debugfs의 값은 쓰지 않는다. 읽어 온 바이트는 [results/path_trace/blocks/](results/path_trace/blocks/)에, 단계마다의 hexdump와 해석은 [path_trace.txt](results/path_trace/path_trace.txt)에 있다.
+
+| 단계 | 읽은 곳 | 읽은 값 |
+|---|---|---|
+| superblock | 이미지의 1024바이트 위치 | 블록 4096바이트, 그룹 3개, 그룹당 inode 22,000개, inode 하나 256바이트 |
+| 그룹 디스크립터 | 블록 1 | inode 테이블의 시작: 그룹 0은 블록 41, 그룹 1은 블록 1416 |
+| 루트 inode (2번) | 블록 41, 0x100 | 디렉터리. 내용은 블록 4166 |
+| 루트 디렉터리 | 블록 4166 | `leaf` → inode 12 |
+| `leaf`의 inode (12번) | 블록 41, 0xb00 | 디렉터리. 내용은 블록 4172 |
+| `leaf` 디렉터리 | 블록 4172 | `short13` → inode 22001 |
+| `short13`의 inode (22001번) | 블록 1416, 0x000 | HTree를 쓰는 디렉터리. 내용은 블록 4173부터 |
+| HTree 루트 | 블록 4173 | 항목 84개. `file_00000001`의 해시 0xba6627b2가 드는 범위는 블록 4176 |
+| 리프 블록 | 블록 4176 | 항목 167개 중 92번째가 `file_00000001` → inode 5140 |
+| 파일 inode (5140번) | 블록 362, 0x300 | 일반 파일, 크기 0 |
+
+패치가 바꾼 곳은 리프 블록 단계다. HTree는 블록 하나를 고르는 데까지만 하고, 그 블록 안에서는 항목을 앞에서부터 하나씩 `ext4_match()`로 비교한다. 아래는 블록 4176의 처음 48바이트다. 항목 하나는 inode 번호 4바이트, 항목 길이 2바이트, 이름 길이 1바이트, 종류 1바이트, 이름 순서다.
+
+```
+00000000  25 01 00 00 18 00 0d 01  66 69 6c 65 5f 30 30 30  |%.......file_000|
+00000010  30 34 36 30 35 03 18 00  19 01 00 00 18 00 0d 01  |04605...........|
+00000020  66 69 6c 65 5f 30 30 30  30 37 32 37 37 02 18 00  |file_00007277...|
+```
+
+이 블록의 항목 167개는 이름 길이가 모두 13바이트이고 앞 9바이트(`file_0000`)가 같다. `file_00000001`은 92번째 항목이라, 닿기 전에 앞의 91개와 먼저 비교한다.
+
+- 읽은 값은 같은 이미지에 debugfs와 dumpe2fs를 돌린 출력([debugfs.txt](results/path_trace/debugfs.txt))과 비교했다. 블록 크기, 그룹 값, inode 테이블 위치, inode 위치, extent, 디렉터리 항목, 해시, HTree 루트 항목까지 23개가 모두 같다([check.txt](results/path_trace/check.txt)).
+- 이름의 해시(half_md4)는 커널의 `fs/ext4/hash.c`를 파이썬으로 옮겨 계산했다. debugfs의 `dx_hash` 값과 같고, 리프 블록의 이름 167개가 모두 그 블록의 해시 범위에 든다.
+- 2026-12-04에 VM에서 같은 이미지를 `--image`로 직접 읽고 `path_debugfs.sh`를 돌려 파일을 다시 만들었다(Python 3.8.10, e2fsprogs 1.45.5). 블록 9개, path_trace.txt, debugfs.txt, check.txt가 저장소의 파일과 바이트까지 같았고, 이미지의 sha256은 읽기 전후에 같았다.
+- 이 파일은 빈 파일이라 데이터 블록이 없다. 따라간 것은 이름으로 inode를 찾는 단계까지다.
+- 저장한 superblock은 마지막 마운트 경로 필드(`s_last_mounted`, 0x88~0xc7)를 0으로 채웠다. 이미지를 만든 기계의 경로가 들어 있어서다. 추적은 이 필드를 읽지 않는다. 블록 8개는 이미지의 바이트 그대로다.
+
 ## 무엇을 바꿨나
 
 `ext4_match()`가 이름 전체를 비교하기 바로 앞에 아래 조건문을 넣었다. 패치 파일은 [patches/ext4-name-tail-compare.patch](patches/ext4-name-tail-compare.patch)다. 6.18.64에는 같은 조건문을 같은 자리(`fscrypt_match_name()` 호출 앞)에 넣었다([patches/ext4-name-tail-compare-6.18.patch](patches/ext4-name-tail-compare-6.18.patch)).
@@ -464,10 +497,12 @@ patches/   커널 패치. ext4-name-tail-compare.patch가 제출하는 변경의
            -6.18.patch는 같은 변경을 6.18.64에 맞춘 것,
            memcmp-word-5.15.patch는 비교용 커널(word)에만 썼다
 bench/     이름 조회 벤치마크와 VM 속도 확인 프로그램 (C)
-scripts/   테스트 이미지 만들기, 정확성 검사, 부팅 한 번 분량의 측정
+scripts/   테스트 이미지 만들기, 정확성 검사, 부팅 한 번 분량의 측정,
+           이미지에서 이름 하나를 찾아가는 길 추적 (trace_path.py)
 calclock/  수업 방식의 pxt4 모듈을 만들고 재는 스크립트
 results/   1차 원자료 (부팅별 세션, 빌드 기록), round2/ round3/ round4/ 아래에 2~4차 원자료,
-           calclock/ 아래에 pxt4 측정, name_shapes/ 아래에 실제 디렉터리 이름 조사
+           calclock/ 아래에 pxt4 측정, name_shapes/ 아래에 실제 디렉터리 이름 조사,
+           path_trace/ 아래에 이미지에서 이름 하나를 찾아가는 길
 analysis/  요약표와 그림을 만드는 스크립트 (analyze.py, analyze_round2.py, analyze_round3.py, analyze_round4.py)
 ```
 
@@ -588,6 +623,23 @@ bash calclock/make_pxt4.sh /path/to/linux-5.4.214 /path/to/prepared/linux-5.4.21
 sudo bash calclock/make_photos.sh "$PWD"
 sudo python3 calclock/run_calclock.py --expected-kernel 5.4.214-b0 --modules /path/to/out --work "$PWD" --output results/calclock
 python3 calclock/analyze_calclock.py
+```
+
+### 6. 이미지에서 이름 하나를 찾아가는 길
+
+저장소에 있는 바이트로 다시 따라가고 debugfs 출력과 비교한다. 이미지나 VM이 없어도 된다.
+
+```bash
+python3 scripts/trace_path.py --blocks results/path_trace/blocks
+python3 scripts/trace_path.py --blocks results/path_trace/blocks --check results/path_trace/debugfs.txt
+```
+
+2차 측정용 이미지가 있으면 이미지에서 바로 읽을 수 있다. `--save-blocks`는 읽은 블록을 저장하고, `path_debugfs.sh`는 비교할 debugfs·dumpe2fs 출력을 만든다(e2fsprogs 필요). 이미지를 새로 만들면 블록 번호와 inode 번호가 달라질 수 있다. HTree 리프의 논리 블록이 3이 아니면 `path_debugfs.sh`의 둘째 인자로 준다.
+
+```bash
+python3 scripts/trace_path.py --image fixtures/round2.img --save-blocks /tmp/blocks
+bash scripts/path_debugfs.sh fixtures/round2.img > /tmp/debugfs.txt
+python3 scripts/trace_path.py --blocks /tmp/blocks --check /tmp/debugfs.txt
 ```
 
 ## 한계
