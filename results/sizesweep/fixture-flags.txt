@@ -1,0 +1,16 @@
+--------------e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n100/short13
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n100/short13 blocks_of_512=8 size=4096
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n100/long128
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n100/long128 blocks_of_512=40 size=20480
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n1000/short13
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n1000/short13 blocks_of_512=72 size=36864
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n1000/long128
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n1000/long128 blocks_of_512=392 size=200704
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n10000/short13
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n10000/short13 blocks_of_512=680 size=348160
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n10000/long128
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n10000/long128 blocks_of_512=3808 size=1949696
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n100000/short13
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n100000/short13 blocks_of_512=7144 size=3657728
+-----------I--e----- ~/lsa-ext4-name-compare/fixtures/sizes-mount/n100000/long128
+~/lsa-ext4-name-compare/fixtures/sizes-mount/n100000/long128 blocks_of_512=38416 size=19668992

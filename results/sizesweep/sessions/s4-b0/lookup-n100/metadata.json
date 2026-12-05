@@ -1,0 +1,52 @@
+{
+  "phase": "session",
+  "kernel": "5.4.214-b0",
+  "seed": 504,
+  "rounds": 10,
+  "drop_caches": 2,
+  "cpu": 0,
+  "cases": [
+    {
+      "case": "short13",
+      "directory": "short13",
+      "names_file": "short13.names",
+      "positive": 100,
+      "negative": 100,
+      "positive_length_histogram": {
+        "13": 100
+      },
+      "negative_length_histogram": {
+        "13": 100
+      },
+      "names_sha256": "5992a413ed5184f36a054ed5c1f04da4123338809d07c6e1de24e9189242782b",
+      "creation_order_sha256": "9646a2167b0af927c3f7bf6b4a20a940adb897b47790c9910fce3703587e3d1e"
+    },
+    {
+      "case": "long128",
+      "directory": "long128",
+      "names_file": "long128.names",
+      "positive": 100,
+      "negative": 100,
+      "positive_length_histogram": {
+        "128": 100
+      },
+      "negative_length_histogram": {
+        "128": 100
+      },
+      "names_sha256": "7342f5695b56a850b33203be19507b7d0ff9e0aacd6777efc82fd0a65d717699",
+      "creation_order_sha256": "6c3c91e692db6bef193e9390395b6b84c55623b1cd5688637dba5c7b9abfc6ba"
+    }
+  ],
+  "modes": [
+    "warmdir",
+    "warm"
+  ],
+  "labels": [
+    "run1",
+    "run2"
+  ],
+  "benchmark_sha256": "0b891ca0732f873d9232c846d6fd1fd94a6f0d5b45e996325e438de0303a1a03",
+  "metric": "elapsed_ns / queries; per-call timing is a separate field",
+  "cache_note": "warmdir enumerates names after drop_caches=2; warm also looks up all names once",
+  "comparison_note": "B0 and tail are separate boot sessions; compare session summaries, not rows"
+}

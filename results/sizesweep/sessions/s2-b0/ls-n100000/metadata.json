@@ -1,0 +1,13 @@
+{
+  "kernel": "5.4.214-b0",
+  "reps": 20,
+  "cpu": 0,
+  "seed": 502,
+  "command": "ls -l --color=never <dir>, LC_ALL=C TZ=UTC, stdout captured",
+  "cold": "drop_caches=2 before the run (dentries and inodes dropped, page cache kept)",
+  "warm": "same command immediately after the cold run",
+  "output_sha256": {
+    "short13": "fce7937d878971ceec8fb907728372813b2c39d14c164c657b707992f21d81e4",
+    "long128": "c03ace317539765bba809de5c743bdbf5bbe14a22dd8500b10b1bee71855ae2f"
+  }
+}

@@ -1,0 +1,6 @@
+start 2026-12-05T19:57:08+0900 len 10: 5.43 ns/call, 0.543 ns/byte len 120: 58.72 ns/call, 0.489 ns/byte 
+lookup-n100-done 2026-12-05T19:57:11+0900 len 10: 5.49 ns/call, 0.549 ns/byte len 120: 57.41 ns/call, 0.478 ns/byte 
+lookup-n1000-done 2026-12-05T19:57:14+0900 len 10: 5.67 ns/call, 0.567 ns/byte len 120: 57.02 ns/call, 0.475 ns/byte 
+lookup-n10000-done 2026-12-05T19:57:28+0900 len 10: 5.14 ns/call, 0.514 ns/byte len 120: 57.37 ns/call, 0.478 ns/byte 
+lookup-n100000-done 2026-12-05T19:59:32+0900 len 10: 5.14 ns/call, 0.514 ns/byte len 120: 57.50 ns/call, 0.479 ns/byte 
+end 2026-12-05T20:00:49+0900 len 10: 5.19 ns/call, 0.519 ns/byte len 120: 57.63 ns/call, 0.480 ns/byte 

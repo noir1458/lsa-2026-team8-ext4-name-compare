@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "seed": 20261118,
+  "files_per_case": 100000,
+  "cases": [
+    {
+      "case": "short13",
+      "directory": "short13",
+      "names_file": "short13.names",
+      "positive": 100000,
+      "negative": 100000,
+      "positive_length_histogram": {
+        "13": 100000
+      },
+      "negative_length_histogram": {
+        "13": 100000
+      },
+      "names_sha256": "3bee0a4cce5cb53f86da557c1b37a1a9b5b648cd6d6528d9e710f5f21b34ac07",
+      "creation_order_sha256": "4f1b3a854a6631b9be8c0ce4f7d3eae3e22700d871db8ca0f84520811e0ca0a0"
+    },
+    {
+      "case": "long128",
+      "directory": "long128",
+      "names_file": "long128.names",
+      "positive": 100000,
+      "negative": 100000,
+      "positive_length_histogram": {
+        "128": 100000
+      },
+      "negative_length_histogram": {
+        "128": 100000
+      },
+      "names_sha256": "d4a289226873e9c4af1e53cbd6f48ad8a6182e580aa4927d1e4a33d683f8ee72",
+      "creation_order_sha256": "adfbac3558ac4cce74c289e906e120d8eb7dc409d2a369d53f45c1223553af7f"
+    }
+  ]
+}
