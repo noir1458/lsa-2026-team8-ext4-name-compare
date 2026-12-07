@@ -261,7 +261,7 @@ dentry 캐시를 비운 직후에 잰 값이다. 굵은 값은 B0 부팅 4번과
 
 ### 이전 실험과의 관계
 
-이 후보는 [lsa-2026-team8-ext4-explore](https://github.com/noir1458/lsa-2026-team8-ext4-explore)에서 다른 후보 둘과 함께 찾았다. 그때의 실험 커널에는 계측 코드가 같이 들어 있어서 기능을 꺼도 원본보다 3~5% 느렸고, 그래서 원본과 직접 비교하기 어려웠다. 이 저장소는 패치만 넣은 커널을 새로 빌드해 원본과 다시 비교한 것이다.
+이 후보는 [old/ext4-explore](old/ext4-explore/)의 실험에서 다른 후보 둘과 함께 찾았다. 그때의 실험 커널에는 계측 코드가 같이 들어 있어서 기능을 꺼도 원본보다 3~5% 느렸고, 그래서 원본과 직접 비교하기 어려웠다. 이 저장소는 패치만 넣은 커널을 새로 빌드해 원본과 다시 비교한 것이다.
 
 ## 2차 측정: 최신 memcmp와 끝이 같은 이름
 
@@ -570,6 +570,7 @@ results/   1차 원자료 (부팅별 세션, 빌드 기록), round2/ round3/ rou
            sizesweep/ 아래에 디렉터리 크기별 측정
 analysis/  요약표와 그림을 만드는 스크립트 (analyze.py, analyze_round2.py, analyze_round3.py, analyze_round4.py,
            analyze_sizesweep.py)
+old/       이 주제를 정하기 전에 한 실험 세 개 (readahead, htree, ext4-explore). 목차는 old/README.md
 ```
 
 질의 하나하나의 시간(`lookup_bench --latencies`, 1차 세션 8개 합계 2.5 GB, 2차 세션 16개 합계 약 5 GB, 3차 세션 16개 합계 약 2.7 GB, 4차 세션 24개)은 크기 때문에 넣지 않았다. 크기별 측정의 질의별 시간은 세션이 끝날 때 요약만 남기고 지웠다. 시행마다의 평균, p50, p95, p99, 최소, 최대는 `results/sessions/<세션>/lookup/summary.csv`에 있고, 있는 이름과 없는 이름으로 나눈 중앙값은 같은 폴더의 `presence.csv`, 시행별 원래 출력은 `trials.tar.gz`에 있다.
