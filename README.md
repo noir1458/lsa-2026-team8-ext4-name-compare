@@ -573,6 +573,7 @@ results/   1차 원자료 (부팅별 세션, 빌드 기록), round2/ round3/ rou
            vm-speed/ 아래에 VirtualBox --spec-ctrl을 끄고 켜며 잰 VM 속도
 analysis/  요약표와 그림을 만드는 스크립트 (analyze.py, analyze_round2.py, analyze_round3.py, analyze_round4.py,
            analyze_sizesweep.py)
+presentation/  발표 자료: 발표에 쓴 슬라이드 PDF (slides.pdf), 발표 대본과 예상 질문 (script-and-qa.md)
 old/       이 주제를 정하기 전에 한 실험 세 개 (readahead, htree, ext4-explore). 목차는 old/README.md
 ```
 
