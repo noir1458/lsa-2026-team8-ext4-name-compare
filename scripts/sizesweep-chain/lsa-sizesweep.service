@@ -1,0 +1,12 @@
+[Unit]
+Description=Size-sweep measurement chain (temporary; disables itself when finished)
+After=local-fs.target network.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash WORKDIR/results/sizesweep/chain/chain_vm.sh
+StandardOutput=append:WORKDIR/results/sizesweep/chain/chain.out
+StandardError=append:WORKDIR/results/sizesweep/chain/chain.out
+
+[Install]
+WantedBy=multi-user.target

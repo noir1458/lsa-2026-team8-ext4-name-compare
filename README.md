@@ -42,7 +42,7 @@ ext4에서 파일을 열거나 `stat`할 때 커널은 디렉터리 블록 안�
 - **VM을 새로 켜지 않고 바뀌었다.** 커널 로그의 초기 부팅 시각("Freeing SMP alternatives")은 2·3차의 5.4 커널 부팅이 모두 0.24~0.25초인데, 4차의 5.4 커널 부팅은 모두 0.07~0.08초다(6.18은 0.23초와 0.10초). 과제용 커널은 2026-11-25 14:26에 0.32초, VM 전원을 끄지 않고 15:02에 다시 부팅했을 때 0.16초였다.
 - **지금이 이 CPU의 정상 속도로 보인다.** 사용자 공간의 바이트 단위 비교가 지금은 120바이트에 57~58 ns(바이트당 0.5 ns, 2클럭 안쪽)다. 1~3차에서 줄어든 시간으로 역산한 값은 바이트당 약 4 ns다.
 - **원인은 찾지 못했다.** 남아 있는 VirtualBox 로그(2026-11-23 저녁 이후)에서 버전(7.2.16), 실행 방식(VT-x), CPU 제한은 모두 같고, 설정 차이는 나중에 붙인 디스크 하나뿐이다. 1~3차 때의 로그는 남아 있지 않다. 호스트(윈도우) 쪽에서 CPU를 느리게 만들던 무언가가 풀린 것으로 추정한다. VirtualBox 로그와 부팅 시각을 뽑은 커널 로그는 이 저장소에 넣지 않았다(VirtualBox 로그에는 호스트 정보가 들어 있다).
-- **2026-12-05에는 VirtualBox 설정 하나를 켜자 느린 상태가 풀렸다.** 이날 VM은 다시 느린 상태였고(120바이트 비교에 약 465 ns), VM을 다시 부팅해도 호스트를 다시 켜도 그대로였다. VirtualBox에서 이 VM의 `--spec-ctrl` 설정(CPU의 분기 예측 제어 기능을 게스트에 보여 주는 옵션)을 켜고 부팅하자 57 ns가 됐고, 이어진 [크기별 측정](#디렉터리-크기를-바꿔-재기)을 포함해 열 번 부팅하는 동안 그대로였다. 두 상태에서 같은 프로그램으로 한 번씩 재 보니 느린 상태에서는 바이트 단위 비교 반복문이 8.9배, 레지스터 연산 반복문이 3.0배 느렸고, 메모리 임의 읽기와 시스템 콜은 1.1~1.2배였다. 설정이 꺼져 있을 때 무엇이 게스트를 느리게 하는지는 게스트 안에서 확인할 수 없었고, 설정이 꺼져 있던 4차 때 왜 빨랐는지도 설명하지 못한다.
+- **2026-12-05에는 VirtualBox 설정 하나를 켜자 느린 상태가 풀렸다.** 이날 VM은 다시 느린 상태였고(120바이트 비교에 약 465 ns), VM을 다시 부팅해도 호스트를 다시 켜도 그대로였다. VirtualBox에서 이 VM의 `--spec-ctrl` 설정(CPU의 분기 예측 제어 기능을 게스트에 보여 주는 옵션)을 켜고 부팅하자 57 ns가 됐고, 이어진 [크기별 측정](#디렉터리-크기를-바꿔-재기)을 포함해 열 번 부팅하는 동안 그대로였다. 두 상태에서 같은 프로그램으로 한 번씩 재 보니 느린 상태에서는 바이트 단위 비교 반복문이 8.9배, 레지스터 연산 반복문이 3.0배 느렸고, 메모리 임의 읽기와 시스템 콜은 1.1~1.2배였다. 설정이 꺼져 있을 때 무엇이 게스트를 느리게 하는지는 게스트 안에서 확인할 수 없었고, 설정이 꺼져 있던 4차 때 왜 빨랐는지도 설명하지 못한다. 이때 잰 값은 [results/vm-speed/speccheck-2026-12-05.txt](results/vm-speed/speccheck-2026-12-05.txt)에 있다(120바이트 비교는 `bench/cpu_state`로 쟀고, 나머지 비교에 쓴 프로그램 `spd.c`는 남기지 않았다).
 
 역산한 값대로라면 1~3차에는 바이트 단위 반복문이 특히 느렸고, 그 반복을 건너뛰는 이 패치의 효과가 크게 나온 것으로 본다. 그래서 지금 속도에서 모든 비교를 다시 쟀고, 세션마다 VM 속도를 네 번씩 적어([bench/cpu_state.c](bench/cpu_state.c), [summary_round4_state.csv](analysis/summary_round4_state.csv)) 측정하는 동안 속도가 바뀌지 않았는지 확인했다. 1~3차의 숫자는 그 상태의 VM에서 잰 값으로 아래에 그대로 남겨 둔다.
 
@@ -204,6 +204,7 @@ ext4에서 파일을 열거나 `stat`할 때 커널은 디렉터리 블록 안�
 - 이미지: 1 GiB ext4 이미지 파일 하나([scripts/make_fixture_sizes.sh](scripts/make_fixture_sizes.sh)). `mkfs` 옵션과 해시 시드는 2차 이미지와 같고 inode 수만 늘렸다. `/n100`, `/n1000`, `/n10000`, `/n100000` 아래에 번호형(`file_` + 8자리 번호)과 긴 접두사(120바이트 + 8자리 번호) 디렉터리를 하나씩 만들었다. 있는 이름은 0번부터 N−1번, 없는 이름은 N번부터 2N−1번이다. 번호형 100개만 블록 하나이고 나머지 일곱 디렉터리는 HTree 색인이 있다.
 - 커널: 5.4.214 원본(B0)과 패치(tail). 4차와 같은 설치본이다.
 - 부팅 순서: 블록 네 개를 B0·tail, tail·B0, tail·B0, B0·tail 순서로 8번 부팅했다. 한 블록의 두 세션은 같은 시드를 쓴다.
+- 재부팅과 커널 바꾸기: 맥 없이 VM 안의 systemd 서비스가 부팅마다 [scripts/sizesweep-chain/chain_vm.sh](scripts/sizesweep-chain/chain_vm.sh)를 돌렸다. 세션 전에 속도 확인값이 75 ns 아래인지 보고, 세션 안의 값이 첫 세션의 −20%~+25%를 벗어나면 그 세션을 다시 잰다.
 - 부팅 한 번에 작은 크기부터 차례로 이름 조회(조건마다 20회 = 10라운드 × 2회)를 하고, 이어서 `ls -l`(20회)을 했다([scripts/run_session_sizes.sh](scripts/run_session_sizes.sh)). 시행 하나의 조회 수는 파일 수의 두 배(있는 이름 N개 + 없는 이름 N개)다.
 - VM 설정: 이 측정 전에 VirtualBox에서 이 VM의 `--spec-ctrl` 설정을 켰다(4차 때는 꺼져 있었다). 이날 꺼진 채로 세 번 부팅했을 때는 속도 확인값이 약 465 ns로 1~3차 수준의 느린 상태였고, 켠 뒤에는 57 ns로 4차와 같다([VM 속도와 다시 잰 이유](#vm-속도와-다시-잰-이유)). 게스트가 보는 Spectre v2 완화는 4차의 "Retpolines, STIBP disabled, RSB filling"에서 "Retpolines, IBPB conditional, IBRS_FW, STIBP disabled, RSB filling"으로 바뀌었다(세션마다 `environment.json`에 있다).
 - 속도 확인: 세션마다 6번(시작, 크기별 이름 조회 뒤, 끝) 쟀고 48번 모두 56.9~58.7 ns였다. 느려서 다시 잰 세션은 없다([summary_sizesweep_state.csv](analysis/summary_sizesweep_state.csv)).
@@ -562,12 +563,14 @@ patches/   커널 패치. ext4-name-tail-compare.patch가 제출하는 변경의
 bench/     이름 조회 벤치마크와 VM 속도 확인 프로그램 (C)
 scripts/   테스트 이미지 만들기, 정확성 검사, 부팅 한 번 분량의 측정,
            크기별 이미지와 측정 (make_fixture_sizes.sh, run_session_sizes.sh),
+           크기별 측정의 부팅을 VM 혼자 이어 가는 체인 (sizesweep-chain/),
            이미지에서 이름 하나를 찾아가는 길 추적 (trace_path.py)
 calclock/  수업 방식의 pxt4 모듈을 만들고 재는 스크립트
 results/   1차 원자료 (부팅별 세션, 빌드 기록), round2/ round3/ round4/ 아래에 2~4차 원자료,
            calclock/ 아래에 pxt4 측정, name_shapes/ 아래에 실제 디렉터리 이름 조사,
            path_trace/ 아래에 이미지에서 이름 하나를 찾아가는 길,
-           sizesweep/ 아래에 디렉터리 크기별 측정
+           sizesweep/ 아래에 디렉터리 크기별 측정,
+           vm-speed/ 아래에 VirtualBox --spec-ctrl을 끄고 켜며 잰 VM 속도
 analysis/  요약표와 그림을 만드는 스크립트 (analyze.py, analyze_round2.py, analyze_round3.py, analyze_round4.py,
            analyze_sizesweep.py)
 old/       이 주제를 정하기 전에 한 실험 세 개 (readahead, htree, ext4-explore). 목차는 old/README.md
@@ -666,6 +669,17 @@ sudo bash scripts/run_session.sh "$PWD" 5.4.214-tail s1-54tail 401 check round4
 
 ```bash
 sudo bash scripts/run_session_sizes.sh "$PWD" 5.4.214-tail s1-tail 501
+```
+
+측정에서는 여덟 번의 부팅을 VM 혼자 이어 갔다. [scripts/sizesweep-chain/](scripts/sizesweep-chain/)의 `chain_vm.sh`와 `plan.txt`를 VM의 `results/sizesweep/chain/`에 두고 서비스를 켜면, `plan.txt`의 순서대로 커널을 바꿔 재부팅하며 위 스크립트를 부르고, 다 끝나면 서비스를 끄고 기본 커널로 돌아간다. 같은 이름의 세션 폴더가 이미 있으면 끝나지 않은 세션으로 보고 다른 곳으로 옮기니, 저장소에 있는 `results/sizesweep/sessions/`는 먼저 옮겨 둔다.
+
+```bash
+mkdir -p results/sizesweep/chain
+cp scripts/sizesweep-chain/chain_vm.sh scripts/sizesweep-chain/plan.txt results/sizesweep/chain/
+sed "s#WORKDIR#$PWD#g" scripts/sizesweep-chain/lsa-sizesweep.service | sudo tee /etc/systemd/system/lsa-sizesweep.service
+sudo systemctl daemon-reload
+sudo systemctl enable lsa-sizesweep.service
+sudo bash results/sizesweep/chain/chain_vm.sh   # 첫 커널로 재부팅하며 시작한다
 ```
 
 ### 4. 요약과 그림

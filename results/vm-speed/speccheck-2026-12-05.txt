@@ -1,0 +1,21 @@
+VirtualBox --spec-ctrl check, 2026-12-05 (guest kernel 5.4.214-SEOJUNGMIN+, taskset -c 0)
+
+Before (spec-ctrl off, the VM's setting since it was made): three boots today, incl. one after a Windows restart
+  bench/cpu_state len 120: 465.67 / 464.00 / 462.89 ns   (19:37 boot)
+  spd.c (19:2x boot): multiply-add chain 3.26 ns/iter, byte loop 120 bytes 522~530 ns/call,
+                      random reads in 32 MB 82 ns/step, getppid 410 ns/call
+  guest flags: hypervisor md_clear flush_l1d (no ibrs/ibpb/stibp); MSR 0x48 not readable
+  spectre_v2: Mitigation: Retpolines, STIBP: disabled ...
+  Freeing SMP alternatives at 0.33~0.66 s
+
+After (VBoxManage modifyvm "ubuntu" --spec-ctrl on, VM powered off and on, 19:50 boot)
+  bench/cpu_state len 120: 57.68 57.76 57.74 57.26 57.60 ns (and 58.03 57.54 57.12 from the waiting job)
+  spd.c: multiply-add chain 1.075 / 1.072 ns/iter, byte loop 58.87 / 58.92 ns/call,
+         random reads 76.75 / 75.15 ns/step, getppid 355.5 / 350.7 ns/call
+  guest flags: hypervisor ssbd ibrs ibpb stibp md_clear flush_l1d
+  IA32_SPEC_CTRL (MSR 0x48) read in the guest: cpu0 0x0, cpu1 0x0
+  spectre_v2: Mitigation: Retpolines, IBPB: conditional, IBRS_FW, STIBP: disabled, RSB filling, PBRSB-eIBRS: Not affected
+  spec_store_bypass: Mitigation: Speculative Store Bypass disabled via prctl and seccomp
+  Freeing SMP alternatives at 0.155 s
+
+Ratio slow/fast: chain 3.0x, byte loop 8.9x, random reads 1.08x, getppid 1.16x.
