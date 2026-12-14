@@ -24,17 +24,14 @@
 - **htree는 자료구조를 바꾼 실험이 아니다.** HTree와 디스크 형식은 그대로 두고 노드 안에서 항목을 찾는 방법만 바꿨다.
 - 각 폴더의 문서에서 "이 저장소", "저장소 최상위"는 그 폴더를 말한다. 명령도 그 폴더에서 실행한다.
 
-## 옮기면서 뺀 것
+## 원래 저장소
 
-| 폴더 | 원래 저장소 | 마지막 커밋 | 뺀 파일 |
+| 폴더 | 원래 저장소 | 마지막 커밋 | 파일 수 |
 |---|---|---|---|
-| `readahead/` | `lsa-2026-team8-readahead` | `bd6ecb4` (2026-11-20) | 없음 |
-| `htree/` | `lsa-2026-team8-htree` | `0d2b9a3` (2026-11-18) | `*.latencies.csv.gz` 728개, 63.6 MB |
-| `ext4-explore/` | `lsa-2026-team8-ext4-explore` | `e79e48b` (2026-11-18) | `*.latencies.csv.gz` 568개, 571.5 MB |
+| `readahead/` | `lsa-2026-team8-readahead` | `bd6ecb4` (2026-11-20) | 34개 |
+| `htree/` | `lsa-2026-team8-htree` | `0d2b9a3` (2026-11-18) | 4,354개 (질의별 원자료 728개, 63.6 MB 포함) |
+| `ext4-explore/` | `lsa-2026-team8-ext4-explore` | `e79e48b` (2026-11-18) | 6,927개 (질의별 원자료 568개, 571.5 MB 포함) |
 
-- 커밋 기록은 옮기지 않았다.
-- 뺀 것은 질의 하나하나의 시간을 적은 원자료다. 크기 때문에 뺐고 원래 저장소에는 들어 있다. 나머지 파일은 원래 저장소와 바이트까지 같다.
-- `htree/results/SHA256SUMS`와 `ext4-explore/results/SHA256SUMS`에는 뺀 파일의 줄이 남아 있다.
-- htree의 분석 스크립트(`analysis/analyze_results.py`, `analysis/analyze_confirmation.py`)는 `--latencies` 없이 돌리면 요약표의 숫자가 저장된 것과 같게 나온다. 있는 이름과 없는 이름으로 나눈 표(`*query_kind_trials.csv`)는 원자료가 있어야 다시 만들 수 있다.
-- ext4-explore의 `analysis/analyze_leaf.py`는 원자료가 없으면 멈춘다. 이름 비교의 요약은 `analysis/leaf/`, `analysis/leaf-confirm/`, `analysis/leaf-sessions/`, `analysis/leaf-stock/`에 저장된 CSV를 본다. 힌트와 inline_data의 분석 스크립트는 원자료를 쓰지 않는다.
-- 각 폴더의 문서에서 질의별 시간 파일을 말하는 문장은 원래 저장소 기준이다.
+- 세 폴더는 원래 저장소의 마지막 커밋과 파일 목록, 내용, 실행 권한까지 같다. 원래 저장소의 내용은 모두 이 폴더에 있고, 커밋 기록만 옮기지 않았다.
+- 질의 하나하나의 시간을 적은 원자료(`*.latencies.csv.gz`)는 처음 옮길 때(2026-12-08) 크기 때문에 뺐다가 2026-12-15에 넣었다. `htree/`와 `ext4-explore/`에서 `shasum -a 256 -c results/SHA256SUMS`를 돌리면 모든 줄이 맞는다.
+- 원자료를 읽는 분석 스크립트(htree의 `analysis/analyze_results.py`·`analysis/analyze_confirmation.py`의 `--latencies`, ext4-explore의 `analysis/analyze_leaf.py`)는 원래 저장소와 같은 경로의 파일을 읽는다. 옮긴 뒤 다시 돌려 보지는 않았다.
